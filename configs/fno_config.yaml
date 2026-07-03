@@ -1,0 +1,32 @@
+# Lightweight default FNO config for MacBook runs.
+# Increase n_train, epochs, width, depth, and modes for stronger experiments.
+seed: 42
+output_dir: outputs
+price_scale: 200.0
+
+ranges:
+  S: [20.0, 200.0]
+  K: [80.0, 120.0]
+  T: [0.05, 2.0]
+  r: [0.0, 0.08]
+  sigma: [0.05, 0.6]
+
+data:
+  n_train: 48
+  n_test: 12
+  n_S: 64
+  n_t: 64
+
+model:
+  input_channels: 5
+  output_channels: 1
+  modes1: 12
+  modes2: 12
+  width: 32
+  depth: 4
+
+training:
+  epochs: 60
+  batch_size: 6
+  learning_rate: 0.001
+  log_every: 10

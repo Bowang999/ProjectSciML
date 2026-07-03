@@ -1,0 +1,35 @@
+# Lightweight default PINN config for MacBook runs.
+# Increase epochs, hidden_dim, and batch sizes for stronger research results.
+seed: 42
+output_dir: outputs
+
+problem:
+  maturity: 1.0
+
+ranges:
+  S: [20.0, 200.0]
+  K: [80.0, 120.0]
+  T: [0.05, 2.0]
+  r: [0.0, 0.08]
+  sigma: [0.05, 0.6]
+
+model:
+  hidden_dim: 64
+  num_layers: 4
+  activation: tanh
+  output_scale: 200.0
+
+training:
+  epochs: 300
+  learning_rate: 0.001
+  batch_collocation: 512
+  batch_terminal: 256
+  batch_boundary: 256
+  batch_supervised: 512
+  log_every: 25
+
+loss_weights:
+  pde: 1.0
+  terminal: 2.0
+  boundary: 1.0
+  data: 2.0
